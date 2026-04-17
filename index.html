@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+</head>
+<body>
+    <button id="razorpay-button" onclick="payNow()">Pay Now</button>
+
+
+    <script>
+        function payNow() {
+            var options = {
+                "key": "rzp_test_cZwFVPuuOTrw0n", // Replace with your Razorpay API Key
+                "amount": 50000, // Amount in paise (50000 = 500 INR)
+                "currency": "INR", // Currency (INR is for India)
+                "name": "Your Company Name", 
+                "description": "Product description",
+                "image": "https://your-site.com/logo.png", // Optional: Logo for branding
+                "handler": function (response){
+                    alert("Payment successful: " + response.razorpay_payment_id);
+                    window.location.href = "https://www.youtube.com/"; 
+                    // Here you can send the payment details to your backend for verification.
+                },
+                "prefill": {
+                    "name": "Saketmer Name", // Optional: Prefill customer name
+                    "email": "customer@example.com", // Optional: Prefill customer email
+                    "contact": "0000000000" // Optional: Prefill customer phone number
+                },
+                "theme": {
+                    "color": "#F37254" // Customize the color of the payment button
+                }
+            };
+            
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        }
+        
+        </script>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>
